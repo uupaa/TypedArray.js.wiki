@@ -6,8 +6,8 @@
     - `Array.prototype.slice.call(source.subarray(begin, end));`
 
 - Uint8Array to String
-    - `String.fromCharCode.apply(null, source);
-    - `String.fromCharCode.apply(null, source.subarray(begin, end));
+    - `String.fromCharCode.apply(null, source);`
+    - `String.fromCharCode.apply(null, source.subarray(begin, end));`
 
 - Array to Uint8Array
     - `new Uint8Array(source);`
