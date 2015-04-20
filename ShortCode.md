@@ -1,5 +1,3 @@
-# short code
-
 - create new Uint8Array view
     - `source.subarray(begin, end)`
 
