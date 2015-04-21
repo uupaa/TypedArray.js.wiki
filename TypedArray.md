@@ -1,4 +1,5 @@
 
+
 ## API
 
 ```js
@@ -27,30 +28,44 @@ var TypedArray = {
 };
 ```
 
+## TypedArray.BIG_ENDIAN
+
+TypedArray.BIG_ENDIAN はビッグエンディアンで動作している場合に true になります。リトルエンディアンでは false になります。
+
+x86 や x64 においてはこの値は false になります。
+
 ## TypedArray.hton16
-## TypedArray.hton32
-## TypedArray.hton64
-
-TypedArray.hton16(source:Uint8Array|Array):Array は、配列の先頭2byte を読み込み、ホストバイトオーダーをネットワークバイトオーダーに変換した配列を返します。  
-TypedArray.hton32 は配列の先頭4byte を読み込み変換します。  
-TypedArray.hton64 は配列の先頭8byte を読み込み変換します。
-
-```
-TypedArray.hton16( new Uint8Array([1,2]) );      // [2, 1]
-```
-
 ## TypedArray.ntoh16
+
+TypedArray.hton16(source:Uint8Array|Array):Array は source の先頭 2 byte を読み込み、バイトオーダーをネットワークバイトオーダー(ビッグエンディアン)に変換した新しい配列を返します。  
+TypedArray.ntoh16(source:Uint8Array|Array):Array は source の先頭 2 byte を読み込み、バイトオーダーをホストバイトオーダーに変換した新しい配列を返します。x86 や x64 においてはリトルエンディアンに変換します。
+
+```js
+TypedArray.hton16([A, B]) // -> [B, A]
+TypedArray.ntoh16([B, A]) // -> [A, B]
+```
+
+## TypedArray.hton32
 ## TypedArray.ntoh32
+
+TypedArray.hton32(source:Uint8Array|Array):Array は source の先頭 4 byte を読み込み、バイトオーダーをネットワークバイトオーダー(ビッグエンディアン)に変換した新しい配列を返します。  
+TypedArray.ntoh32(source:Uint8Array|Array):Array は source の先頭 4 byte を読み込み、バイトオーダーをホストバイトオーダーに変換した新しい配列を返します。x86 や x64 においてはリトルエンディアンに変換します。
+
+```js
+TypedArray.hton32([A, B, C, D]) // -> [D, C, B, A]
+TypedArray.ntoh32([D, C, B, A]) // -> [A, B, C, D]
+```
+
+## TypedArray.hton64
 ## TypedArray.ntoh64
 
-TypedArray.ntoh16(source:Uint8Array|Array):Array は、配列の先頭2byte を読み込み、ネットワークバイトオーダーをホストバイトオーダーに変換した配列を返します。  
-TypedArray.ntoh32 は配列の先頭4byte を読み込み変換します。  
-TypedArray.ntoh64 は配列の先頭8byte を読み込み変換します。
+TypedArray.hton64(source:Uint8Array|Array):Array は source の先頭 8 byte を読み込み、バイトオーダーをネットワークバイトオーダー(ビッグエンディアン)に変換した新しい配列を返します。  
+TypedArray.ntoh64(source:Uint8Array|Array):Array は source の先頭 8 byte を読み込み、バイトオーダーをホストバイトオーダーに変換した新しい配列を返します。x86 や x64 においてはリトルエンディアンに変換します。
 
+```js
+TypedArray.hton64([A, B, C, D, E, F, G, H]) // -> [H, G, F, E, D, C, B, A]
+TypedArray.ntoh64([H, G, F, E, D, C, A, B]) // -> [A, B, C, D, E, F, G, H]
 ```
-TypedArray.ntoh16( new Uint8Array([1,2]) );      // [2, 1]
-```
-
 
 
 ## TypedArray.toString
@@ -116,7 +131,3 @@ ADRESS  0 1 2 3  4 5 6 7  8 9 A B  C D E F
 ------ -------- -------- -------- --------
 000000 42444648 4a
 ```
-
-
-
-
