@@ -1,3 +1,4 @@
-- [Home](./Home)
-    - [API](./TypedArray)
-    - [ShortCode](./ShortCode)
+[Home](./Home)
+
+- [API](./TypedArray)
+- [ShortCode](./ShortCode)
