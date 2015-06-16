@@ -1,6 +1,10 @@
+# API
+
+TypedArray オブジェクトは WebModule 名前空間に配置されています。  
+利用時は `window.WebModule.TypedArray.xxx` と記述してください。
 
 
-## API
+
 
 ```js
 var TypedArray = {
