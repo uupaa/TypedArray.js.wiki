@@ -6,7 +6,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 ## API
 
-- [TypedArray.BIG_ENDIAN"](#typedarraybig_endian) - TypedArray の内部表現が BIG_ENDIAN の場合に true になります
+- [TypedArray.BIG_ENDIAN](#typedarraybig_endian) - TypedArray の内部表現が BIG_ENDIAN の場合に true になります
 - convert host byte order to network byte order. ( BIG/LITTLE_ENDIAN -> BIG_ENDIAN )
     - [TypedArray.hton16](#typedarrayhton16) - TypedArray.hton16(**source**:Uint8Array|Array):Array
     - [TypedArray.hton32](#typedarrayhton32) - TypedArray.hton32(**source**:Uint8Array|Array):Array
