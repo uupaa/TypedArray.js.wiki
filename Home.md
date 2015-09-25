@@ -58,7 +58,7 @@ ADRESS        0        1        2        3
 ```
 
 ```js
-TypedArray.hexDump( WebModule.TypedArray.fromString("あいうえお", Uint16Array) );
+TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint16Array) );
 
 
 ADRESS    0    1    2    3    4    5    6    7
