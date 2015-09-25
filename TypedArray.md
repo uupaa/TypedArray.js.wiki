@@ -112,7 +112,7 @@ source に Array を指定した場合は 下位1byte をダンプします。
 `TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint32Array) );`
 
 ```
-ADRESS  0 1 2 3  4 5 6 7  8 9 A B  C D E F
+ADRESS        0        1        2        3
 ------ -------- -------- -------- --------
 000000 00003042 00003044 00003046 00003048
 000004 0000304a
@@ -121,16 +121,16 @@ ADRESS  0 1 2 3  4 5 6 7  8 9 A B  C D E F
 `TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint16Array) );`
 
 ```
-ADRESS  0 1 2 3  4 5 6 7  8 9 A B  C D E F
------- -------- -------- -------- --------
-000000 30423044 30463048 304a
+ADRESS    0    1    2    3    4    5    6    7
+------ ---- ---- ---- ---- ---- ---- ---- ----
+000000 3042 3044 3046 3048 304a
 ```
 
 `TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint8Array));`
 
 ```
-ADRESS  0 1 2 3  4 5 6 7  8 9 A B  C D E F
------- -------- -------- -------- --------
-000000 42444648 4a
+ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
+------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+000000 42 44 46 48 4a
 ```
 
