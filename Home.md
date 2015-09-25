@@ -1,4 +1,4 @@
-TypedArray.js は、TypedArray に不足しがちな機能を補うユティリティ関数を提供します。
+TypedArray.js は、TypedArray に不足している機能を補うライブラリです。
 
 ## Endian
 
