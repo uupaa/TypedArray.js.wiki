@@ -12,18 +12,18 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
     - [TypedArray.hton32](#typedarrayhton32) - TypedArray.hton32(**source**:Uint8Array|Array):Array
     - [TypedArray.hton64](#typedarrayhton64) - TypedArray.hton64(**source**:Uint8Array|Array):Array
 - convert network byte order to host byte order. ( BIG_ENDIAN -> BIG/LITTLE_ENDIAN )
-    - [TypedArray#ntoh16](#typedarrayhton16) - TypedArray.ntoh16(**source**:Uint8Array|Array):Array
-    - [TypedArray#ntoh32](#typedarrayhton32) - TypedArray.ntoh32(**source**:Uint8Array|Array):Array
-    - [TypedArray#ntoh64](#typedarrayhton64) - TypedArray.ntoh64(**source**:Uint8Array|Array):Array
+    - [TypedArray.ntoh16](#typedarrayhton16) - TypedArray.ntoh16(**source**:Uint8Array|Array):Array
+    - [TypedArray.ntoh32](#typedarrayhton32) - TypedArray.ntoh32(**source**:Uint8Array|Array):Array
+    - [TypedArray.ntoh64](#typedarrayhton64) - TypedArray.ntoh64(**source**:Uint8Array|Array):Array
 - expand buffer
     - [TypedArray.expand](#typedarrayexpand) - TypedArray.expand(**source**:Uint8Array):Uint8Array
 - convert TypedArray to/from String
-    - [TypedArray#toString](#typedarraytostring) - TypedArray.toString(**source**:TypedArray|Array = null):BinaryString
-    - [TypedArray#fromString](#typedarrayfromstring) - TypedArray.fromString(**source**:BinaryString, **type**:Function = Uint8Array):TypedArray
+    - [TypedArray.toString](#typedarraytostring) - TypedArray.toString(**source**:TypedArray|Array = null):BinaryString
+    - [TypedArray.fromString](#typedarrayfromstring) - TypedArray.fromString(**source**:BinaryString, **type**:Function = Uint8Array):TypedArray
 - convert TypedArray to/from Blob/URL
-    - [TypedArray#toArrayBuffer](#typedarraytoarraybuffer) - TypedArray.toArrayBuffer(**source**:BlobURLString|URLString|Blob|File|TypedArray|ArrayBuffer, **callback**:Function, **errorback**:Function = null):void
+    - [TypedArray.toArrayBuffer](#typedarraytoarraybuffer) - TypedArray.toArrayBuffer(**source**:BlobURLString|URLString|Blob|File|TypedArray|ArrayBuffer, **callback**:Function, **errorback**:Function = null):void
 - hex dump
-    - [TypedArray#hexDump](#typedarrayhexdump) - TypedArray.hexDump(**source**:TypedArray|Array, **begin**:UINT32 = 0, **end**:UINT32 = source.length):void
+    - [TypedArray.hexDump](#typedarrayhexdump) - TypedArray.hexDump(**source**:TypedArray|Array, **begin**:UINT32 = 0, **end**:UINT32 = source.length):void
 
 ## TypedArray.BIG_ENDIAN
 
