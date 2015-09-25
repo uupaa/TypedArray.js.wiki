@@ -33,7 +33,12 @@ TypedArray.fromString("あいう", Uint16Array)    // -> [12354, 12356, 12358]
 URL/FILE/BLOB/BLOBURL/TypedArray/ArrayBuffer を ArrayBuffer に変換します
 
 ```js
-TypedArray.toArrayBuffer("http://example.com/404.png", function(arrayBuffer) { ... });
+TypedArray.toArrayBuffer("http://example.com/404.png", function(arrayBuffer) {
+    var buffer = new Uint8Array(arrayBuffer);
+    ...
+}, function(error) {
+    ...
+});
 ```
 
 ## HexDump
