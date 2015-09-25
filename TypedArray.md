@@ -58,7 +58,7 @@ TypedArray.ntoh64([H, G, F, E, D, C, A, B]) // -> [A, B, C, D, E, F, G, H]
 
 ## TypedArray.expand
 
-TypedArray.expand(**source**:TypedArray):TypedArray は、**source** の2倍の長さを持つ、新しい TypedArray を作成し、source の内容をコピーします。そして新しい TypedArray を返します。
+TypedArray.expand(**source**:TypedArray):TypedArray は、**source** の2倍の長さを持つ新しい TypedArray を作成し、そこに source の内容をコピーして返します。
 
 ```js
 var a = new Uint8Array([1,2,3]);
