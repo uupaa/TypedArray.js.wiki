@@ -8,22 +8,22 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 - [TypedArray.BIG_ENDIAN](#typedarraybig_endian) - TypedArray の内部表現が BIG_ENDIAN の場合に true になります
 - convert host byte order to network byte order. ( BIG/LITTLE_ENDIAN -> BIG_ENDIAN )
-    - [TypedArray.hton16](#typedarrayhton16) - TypedArray.hton16(**source**:Uint8Array|Array):Array
-    - [TypedArray.hton32](#typedarrayhton32) - TypedArray.hton32(**source**:Uint8Array|Array):Array
-    - [TypedArray.hton64](#typedarrayhton64) - TypedArray.hton64(**source**:Uint8Array|Array):Array
+    - [TypedArray.hton16](#typedarrayhton16)
+    - [TypedArray.hton32](#typedarrayhton32)
+    - [TypedArray.hton64](#typedarrayhton64)
 - convert network byte order to host byte order. ( BIG_ENDIAN -> BIG/LITTLE_ENDIAN )
-    - [TypedArray.ntoh16](#typedarrayhton16) - TypedArray.ntoh16(**source**:Uint8Array|Array):Array
-    - [TypedArray.ntoh32](#typedarrayhton32) - TypedArray.ntoh32(**source**:Uint8Array|Array):Array
-    - [TypedArray.ntoh64](#typedarrayhton64) - TypedArray.ntoh64(**source**:Uint8Array|Array):Array
+    - [TypedArray.ntoh16](#typedarrayhton16)
+    - [TypedArray.ntoh32](#typedarrayhton32)
+    - [TypedArray.ntoh64](#typedarrayhton64)
 - expand buffer
-    - [TypedArray.expand](#typedarrayexpand) - TypedArray.expand(**source**:Uint8Array):Uint8Array
+    - [TypedArray.expand](#typedarrayexpand) - サイズを2倍にした新しい配列を返します
 - convert TypedArray to/from String
-    - [TypedArray.toString](#typedarraytostring) - TypedArray.toString(**source**:TypedArray|Array = null):BinaryString
-    - [TypedArray.fromString](#typedarrayfromstring) - TypedArray.fromString(**source**:BinaryString, **type**:Function = Uint8Array):TypedArray
+    - [TypedArray.toString](#typedarraytostring) - TypedArray を文字列に変換します
+    - [TypedArray.fromString](#typedarrayfromstring) - 文字列を TypedArray に変換します
 - convert TypedArray to/from Blob/URL
-    - [TypedArray.toArrayBuffer](#typedarraytoarraybuffer) - TypedArray.toArrayBuffer(**source**:BlobURLString|URLString|Blob|File|TypedArray|ArrayBuffer, **callback**:Function, **errorback**:Function = null):void
+    - [TypedArray.toArrayBuffer](#typedarraytoarraybuffer) - URL/BLOB/TypedArray を ArrayBuffer に変換します
 - hex dump
-    - [TypedArray.hexDump](#typedarrayhexdump) - TypedArray.hexDump(**source**:TypedArray|Array, **begin**:UINT32 = 0, **end**:UINT32 = source.length):void
+    - [TypedArray.hexDump](#typedarrayhexdump) - 16進ダンプします
 
 ## TypedArray.BIG_ENDIAN
 
@@ -58,7 +58,7 @@ TypedArray.ntoh64([H, G, F, E, D, C, A, B]) // -> [A, B, C, D, E, F, G, H]
 
 ## TypedArray.expand
 
-TypedArray.expand(**source**:Uint8Array):Uint8Array は、**source** の2倍の長さを持つ、新しい Uint8Array を作成し、source の内容をコピーします。そして新しい Uint8Array を返します。
+TypedArray.expand(**source**:TypedArray):TypedArray は、**source** の2倍の長さを持つ、新しい TypedArray を作成し、source の内容をコピーします。そして新しい TypedArray を返します。
 
 ```js
 var a = new Uint8Array([1,2,3]);
