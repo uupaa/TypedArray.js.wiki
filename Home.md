@@ -47,6 +47,7 @@ TypedArray.toArrayBuffer("http://example.com/404.png", function(arrayBuffer) {
 
 16進ダンプです。デバッグのお供にどうぞ。
 
+
 ```js
 TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint32Array) );
 
@@ -74,3 +75,6 @@ TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint8Array));
 > ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 > 000000 42 44 46 48 4a
 ```
+
+任意の値にスタイルを適用し、より見やすくできます。
+![](https://gyazo.com/5b9a0d1f05c79a1bbc8866a170159dff.png)
