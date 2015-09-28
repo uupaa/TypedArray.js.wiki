@@ -185,13 +185,6 @@ var source = new Uint8Array(...);
 var markup = { 3: "blue", 234: "red", 18858: "green", 0x00b0: "green" };
 
 TypedArray.dump(source, 0, 0, 16, markup);
-
-> ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
-> ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-> 000000 ea e6 aa b0 5e 46 43 2c 58 69 d4 25 f0 e9 74 d5
-> 000010 34 16 4c 86 a8 0c ac a8 9f 99 5d e0 1a 93 65 88
-> 000020 4a 3a 57 8b 50 6c 1b 37 76 8c 72 55 b3 ce f3 50
-> 000030 74 51 b2 b9 b9 76 c4 94 29 52 16 a8
 ```
 
 ![](https://gyazo.com/674e1d47e77fafa35d4fe5e3435078bc.png)
