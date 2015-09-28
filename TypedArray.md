@@ -234,6 +234,6 @@ function testTypedArray_dumpMarkup(test, pass, miss) {
 
 ![](https://gyazo.com/5b9a0d1f05c79a1bbc8866a170159dff.png)
 
-色文字列は、"red" や "blue" とする他にも、"red;text-decoration:underline" とすることで拡張が可能です。参考にしてください
+色文字列は、"red" や "blue" とする他にも、"red;text-decoration:underline" とすることで色以外のスタイルも指定が可能です。参考にしてください
 
 
