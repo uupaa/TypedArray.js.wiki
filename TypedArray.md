@@ -7,53 +7,62 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 ## API
 
 - [TypedArray.BIG_ENDIAN](#typedarraybig_endian) - TypedArray の内部表現が BIG_ENDIAN の場合に true になります
-- convert host byte order to network byte order. ( BIG/LITTLE_ENDIAN -> BIG_ENDIAN )
-    - [TypedArray.hton16](#typedarrayhton16)
-    - [TypedArray.hton32](#typedarrayhton32)
-    - [TypedArray.hton64](#typedarrayhton64)
-- convert network byte order to host byte order. ( BIG_ENDIAN -> BIG/LITTLE_ENDIAN )
-    - [TypedArray.ntoh16](#typedarrayhton16)
-    - [TypedArray.ntoh32](#typedarrayhton32)
-    - [TypedArray.ntoh64](#typedarrayhton64)
+- convert host-byte-order to network-byte-order. (to BIG_ENDIAN)
+    - [TypedArray.hton2](#typedarrayhton)
+    - [TypedArray.hton4](#typedarrayhton)
+    - [TypedArray.hton8](#typedarrayhton)
+- convert network-byte-order to host-byte-order. (from BIG_ENDIAN)
+    - [TypedArray.ntoh2](#typedarrayhton)
+    - [TypedArray.ntoh4](#typedarrayhton)
+    - [TypedArray.ntoh8](#typedarrayhton)
 - expand buffer
     - [TypedArray.expand](#typedarrayexpand) - サイズを2倍にした新しい配列を返します
+- read N bytes (big-endian)
+    - [TypedArray.read1](#typedarrayread1) - 要素を1つ読み出し、カーソルをその分進めます
+    - [TypedArray.read2](#typedarrayread2) - 要素を2つ読み出し、カーソルをその分進めます
+    - [TypedArray.read4](#typedarrayread4) - 要素を4つ読み出し、カーソルをその分進めます
+- read N bytes (little-endian)
+    - [TypedArray.read2LE](#typedarrayread16le) - 要素を2つ読み出し、カーソルをその分進めます
+    - [TypedArray.read4LE](#typedarrayread32le) - 要素を4つ読み出し、カーソルをその分進めます
 - convert TypedArray to/from String
     - [TypedArray.toString](#typedarraytostring) - TypedArray を文字列に変換します
     - [TypedArray.fromString](#typedarrayfromstring) - 文字列を TypedArray に変換します
 - convert TypedArray to/from Blob/URL
     - [TypedArray.toArrayBuffer](#typedarraytoarraybuffer) - URL/BLOB/TypedArray を ArrayBuffer に変換します
 - hex dump
-    - [TypedArray.hexDump](#typedarrayhexdump) - 16進ダンプします
+    - [TypedArray.dump](#typedarraydump) - 16進ダンプします
 
 ## TypedArray.BIG_ENDIAN
 
-## TypedArray.hton16
-## TypedArray.ntoh16
-## TypedArray.hton32
-## TypedArray.ntoh32
-## TypedArray.hton64
-## TypedArray.ntoh64
+TypedArray.BIG_ENDIAN はTypedArray のメモリイメージが BIG_ENDIAN の場合に true になります。LITTLE_ENDIANでは false になります。
 
-- TypedArray.BIG_ENDIAN はBIG_ENDIANで動作している場合に true になります。LITTLE_ENDIANでは false になります。
-    - LITTLE_ENDIANな ARM Device や Intel CPU (x86, x64) においてはこの値は false になります。一般的なスマートフォンやPCデバイスでは false です。
-- TypedArray.hton16(**source**:Uint8Array|Array):Array は **source** の先頭 2 byte を読み込み、バイトオーダーをネットワークバイトオーダー(BIG_ENDIAN)に変換した新しい配列を返します。  
-    - hton32 は **source** の先頭 4 byte を読み込み変換します
-    - hton64 は **source** の先頭 8 byte を読み込み変換します
-- TypedArray.ntoh16(**source**:Uint8Array|Array):Array は **source** の先頭 2 byte を読み込み、バイトオーダーをホストバイトオーダーに変換した新しい配列を返します。ARM, x86 や x64 においてはLITTLE_ENDIANに変換します。
-    - ntoh32 は **source** の先頭 4 byte を読み込み変換します
-    - ntoh64 は **source** の先頭 8 byte を読み込み変換します
+一般的なスマートフォンやPCデバイスは false になります。
+
+Uint[n]Array や Int[n]Array, Float[n]Array などの TypedArray型 に格納したデータはエンディアンの影響を受けます。
 
 ```js
-TypedArray.BIG_ENDIAN     // -> false
+TypedArray.BIG_ENDIAN // -> false
+```
 
-TypedArray.hton16([A, B]) // -> [B, A]
-TypedArray.ntoh16([B, A]) // -> [A, B]
+## TypedArray.hton[n]
+## TypedArray.ntoh[n]
 
-TypedArray.hton32([A, B, C, D]) // -> [D, C, B, A]
-TypedArray.ntoh32([D, C, B, A]) // -> [A, B, C, D]
+- TypedArray.hton2(**source**:TypedArray|Array):Array は **source** の先頭から要素を2つ読み込み、ホストバイトオーダーからBIG_ENDIAN に変換した新しい配列を返します
+    - hton4 は **source** の先頭から要素を4つ読み込み変換します
+    - hton8 は **source** の先頭から要素を8つ読み込み変換します
+- TypedArray.ntoh2(**source**:TypedArray|Array):Array は **source** の先頭から要素を2つ読み込み、BIG_ENDIANからホストバイトオーダーに変換します
+    - ntoh32 は **source** の先頭から要素を4つ読み込み変換します
+    - ntoh64 は **source** の先頭から要素を8つ読み込み変換します
 
-TypedArray.hton64([A, B, C, D, E, F, G, H]) // -> [H, G, F, E, D, C, B, A]
-TypedArray.ntoh64([H, G, F, E, D, C, A, B]) // -> [A, B, C, D, E, F, G, H]
+```js
+TypedArray.hton2([A, B]) // -> [B, A]
+TypedArray.ntoh2([B, A]) // -> [A, B]
+
+TypedArray.hton4([A, B, C, D]) // -> [D, C, B, A]
+TypedArray.ntoh4([D, C, B, A]) // -> [A, B, C, D]
+
+TypedArray.hton8([A, B, C, D, E, F, G, H]) // -> [H, G, F, E, D, C, B, A]
+TypedArray.ntoh8([H, G, F, E, D, C, A, B]) // -> [A, B, C, D, E, F, G, H]
 ```
 
 ## TypedArray.expand
@@ -69,6 +78,15 @@ b[2]      // -> 3
 b.length  // -> 6
 ```
 
+## TypedArray.read[n]
+## TypedArray.read[n]LE
+
+TypedArray.read1(**view**:Object):UINT32 は、**view.source** の **view.cursor**の位置から要素を1つ読み込み値を返します。**view.cursor** を1つ進めます。
+
+- TypedArray.read2(**view**:Object):UINT32 は 要素を2つ読み込み BIG_ENDIAN に変換した値を返します。**view.cursor** を2つ進めます。
+- TypedArray.read4(**view**:Object):UINT32 は 要素を4つ読み込み BIG_ENDIAN に変換した値を返します。**view.cursor** を4つ進めます。
+- TypedArray.read2LE(**view**:Object):UINT32 は 要素を2つ読み込み LITTLE_ENDIAN に変換した値を返します。**view.cursor** を2つ進めます。
+- TypedArray.read4LE(**view**:Object):UINT32 は 要素を4つ読み込み LITTLE_ENDIAN に変換した値を返します。**view.cursor** を4つ進めます。
 
 ## TypedArray.toString
 
@@ -101,36 +119,79 @@ TypedArray.toArrayBuffer("http://example.com/404.png", function(buffer) {
 ```
 
 
-## TypedArray.hexDump
+## TypedArray.dump
 
-TypedArray.hexDump(**source**:TypedArray|Array, **begin**:UINT32 = 0, **end**:UINT32 = source.length):void は、TypedArray を console.log に HEX DUMP します。
+TypedArray.dump(**source**:TypedArray|Array, **begin**:UINT32 = 0, **end**:UINT32 = source.length, **radix**:UINT8 = 16, **markup**:Object = {}):void は、 **source** を console.log に HEX DUMP します。
 
-TypedArray のワード幅(1byte, 2byte, 4byte)によって、ダンプ幅も変化します。  
-source に Array を指定した場合は 下位1byte をダンプします。
+**source** の型(1byte, 2byte, 4byte)によって、ダンプ幅も変化します。  
+**source** がArray の場合は 1byte の数値としてダンプします。
 
 
-`TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint32Array) );`
+```js
+TypedArray.dump( TypedArray.fromString("あいうえお", Uint32Array) );
 
-```
-ADRESS        0        1        2        3
------- -------- -------- -------- --------
-000000 00003042 00003044 00003046 00003048
-000004 0000304a
-```
-
-`TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint16Array) );`
-
-```
-ADRESS    0    1    2    3    4    5    6    7
------- ---- ---- ---- ---- ---- ---- ---- ----
-000000 3042 3044 3046 3048 304a
+> ADRESS        0        1        2        3
+> ------ -------- -------- -------- --------
+> 000000 00003042 00003044 00003046 00003048
+> 000004 0000304a
 ```
 
-`TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint8Array));`
+```js
+TypedArray.dump( TypedArray.fromString("あいうえお", Uint16Array) );
 
-```
-ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
------- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-000000 42 44 46 48 4a
+> ADRESS    0    1    2    3    4    5    6    7
+> ------ ---- ---- ---- ---- ---- ---- ---- ----
+> 000000 3042 3044 3046 3048 304a
 ```
 
+```js
+TypedArray.dump( TypedArray.fromString("あいうえお", Uint8Array));
+
+> ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
+> ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+> 000000 42 44 46 48 4a
+```
+
+**radix** には 16, 10, 2 の何れかの値を指定できます。  
+10 や 2 を指定すると、16進数の値の隣に `(10進数)` や `(2進数)` の値を併記します。
+
+```js
+TypedArray.dump(source, 0, 0, 16);
+
+> ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
+> ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+> 000000 ea e6 aa b0 5e 46 43 2c 58 69 d4 25 f0 e9 74 d5
+> 000010 34 16 4c 86 a8 0c ac a8 9f 99 5d e0 1a 93 65 88
+
+TypedArray.dump(source, 0, 0, 10);
+
+> ADRESS       0       1       2       3       4       5       6       7
+> ------ ------- ------- ------- ------- ------- ------- ------- -------
+> 000000 ea(234) e6(230) aa(170) b0(176) 5e( 94) 46( 70) 43( 67) 2c( 44)
+> 000008 58( 88) 69(105) d4(212) 25( 37) f0(240) e9(233) 74(116) d5(213)
+
+TypedArray.dump(source, 0, 0, 2);
+
+> ADRESS            0            1            2            3            4            5            6            7
+> ------ ------------ ------------ ------------ ------------ ------------ ------------ ------------ ------------
+> 000000 ea(11101010) e6(11100110) aa(10101010) b0(10110000) 5e(01011110) 46(01000110) 43(01000011) 2c(00101100)
+> 000008 58(01011000) 69(01101001) d4(11010100) 25(00100101) f0(11110000) e9(11101001) 74(01110100) d5(11010101)
+```
+
+**markup** に `{ 数値: カラー, ... }` を指定すると、該当する値を着色します。
+
+```js
+var source = new Uint8Array(...);
+var markup = { 3: "blue", 234: "red", 18858: "green", 0x00b0: "green" };
+
+TypedArray.dump(source, 0, 0, 16, markup);
+
+> ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
+> ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+> 000000 ea e6 aa b0 5e 46 43 2c 58 69 d4 25 f0 e9 74 d5
+> 000010 34 16 4c 86 a8 0c ac a8 9f 99 5d e0 1a 93 65 88
+> 000020 4a 3a 57 8b 50 6c 1b 37 76 8c 72 55 b3 ce f3 50
+> 000030 74 51 b2 b9 b9 76 c4 94 29 52 16 a8
+```
+
+![](https://gyazo.com/674e1d47e77fafa35d4fe5e3435078bc.png)
