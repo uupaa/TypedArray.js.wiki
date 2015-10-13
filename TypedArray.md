@@ -130,7 +130,7 @@ TypedArray.dump(**source**:TypedArray|Array, **begin**:UINT32 = 0, **end**:UINT3
 ```js
 TypedArray.dump( TypedArray.fromString("あいうえお", Uint32Array) );
 
-> ADRESS        0        1        2        3
+> ADDR          0        1        2        3
 > ------ -------- -------- -------- --------
 > 000000 00003042 00003044 00003046 00003048
 > 000004 0000304a
@@ -139,7 +139,7 @@ TypedArray.dump( TypedArray.fromString("あいうえお", Uint32Array) );
 ```js
 TypedArray.dump( TypedArray.fromString("あいうえお", Uint16Array) );
 
-> ADRESS    0    1    2    3    4    5    6    7
+> ADDR      0    1    2    3    4    5    6    7
 > ------ ---- ---- ---- ---- ---- ---- ---- ----
 > 000000 3042 3044 3046 3048 304a
 ```
@@ -147,7 +147,7 @@ TypedArray.dump( TypedArray.fromString("あいうえお", Uint16Array) );
 ```js
 TypedArray.dump( TypedArray.fromString("あいうえお", Uint8Array));
 
-> ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
+> ADDR    0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
 > ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 > 000000 42 44 46 48 4a
 ```
@@ -158,21 +158,21 @@ TypedArray.dump( TypedArray.fromString("あいうえお", Uint8Array));
 ```js
 TypedArray.dump(source, 0, 0, 16);
 
-> ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
+> ADDR    0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
 > ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 > 000000 ea e6 aa b0 5e 46 43 2c 58 69 d4 25 f0 e9 74 d5
 > 000010 34 16 4c 86 a8 0c ac a8 9f 99 5d e0 1a 93 65 88
 
 TypedArray.dump(source, 0, 0, 10);
 
-> ADRESS       0       1       2       3       4       5       6       7
+> ADDR         0       1       2       3       4       5       6       7
 > ------ ------- ------- ------- ------- ------- ------- ------- -------
 > 000000 ea(234) e6(230) aa(170) b0(176) 5e( 94) 46( 70) 43( 67) 2c( 44)
 > 000008 58( 88) 69(105) d4(212) 25( 37) f0(240) e9(233) 74(116) d5(213)
 
 TypedArray.dump(source, 0, 0, 2);
 
-> ADRESS            0            1            2            3            4            5            6            7
+> ADDR              0            1            2            3            4            5            6            7
 > ------ ------------ ------------ ------------ ------------ ------------ ------------ ------------ ------------
 > 000000 ea(11101010) e6(11100110) aa(10101010) b0(10110000) 5e(01011110) 46(01000110) 43(01000011) 2c(00101100)
 > 000008 58(01011000) 69(01101001) d4(11010100) 25(00100101) f0(11110000) e9(11101001) 74(01110100) d5(11010101)
@@ -235,5 +235,4 @@ function testTypedArray_dumpMarkup(test, pass, miss) {
 ![](https://gyazo.com/5b9a0d1f05c79a1bbc8866a170159dff.png)
 
 色文字列は、"red" や "blue" とする他にも、"red;text-decoration:underline" とすることで色以外のスタイルも指定が可能です。参考にしてください
-
 
