@@ -49,7 +49,7 @@ TypedArray.toArrayBuffer("http://example.com/404.png", function(arrayBuffer) {
 
 
 ```js
-TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint32Array) );
+TypedArray.dump( TypedArray.fromString("あいうえお", Uint32Array) );
 
 
 > ADDR          0        1        2        3
@@ -59,7 +59,7 @@ TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint32Array) );
 ```
 
 ```js
-TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint16Array) );
+TypedArray.dump( TypedArray.fromString("あいうえお", Uint16Array) );
 
 
 > ADDR      0    1    2    3    4    5    6    7
@@ -68,7 +68,7 @@ TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint16Array) );
 ```
 
 ```js
-TypedArray.hexDump( TypedArray.fromString("あいうえお", Uint8Array));
+TypedArray.dump( TypedArray.fromString("あいうえお", Uint8Array));
 
 
 > ADDR    0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
