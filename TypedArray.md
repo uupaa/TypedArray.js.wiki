@@ -123,8 +123,9 @@ TypedArray.toArrayBuffer("http://example.com/404.png", function(buffer) {
 
 TypedArray.dump(**source**:TypedArray|Array, **begin**:UINT32 = 0, **end**:UINT32 = source.length, **radix**:UINT8 = 16, **markup**:Array|Function|Object = null):void は、 **source** を console.log に HEX DUMP します。
 
-**source** の型(1byte, 2byte, 4byte)によって、ダンプ幅も変化します。  
-**source** がArray の場合は 1byte の数値としてダンプします。
+- **source** の型(1byte, 2byte, 4byte)によって、ダンプ幅も変化します
+- **source** がArray の場合は 1byte の数値としてダンプします
+- **source** が 1byte型(Unit8Array)の場合は、右側に ASCII code を表示します
 
 
 ```js
@@ -160,8 +161,8 @@ TypedArray.dump(source, 0, 0, 16);
 
 > ADDR    0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
 > ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-> 000000 ea e6 aa b0 5e 46 43 2c 58 69 d4 25 f0 e9 74 d5
-> 000010 34 16 4c 86 a8 0c ac a8 9f 99 5d e0 1a 93 65 88
+> 000000 00 00 00 20 66 74 79 70 69 73 6f 6d 00 00 02 00 ･･･ ftypisom････
+> 000010 69 73 6f 6d 69 73 6f 32 61 76 63 31 6d 70 34 31 isomiso2avc1mp41
 
 TypedArray.dump(source, 0, 0, 10);
 
@@ -184,10 +185,9 @@ TypedArray.dump(source, 0, 0, 2);
 - `{ min: 0, max: 0x16 }` のように Object で範囲を指定すると、指定された範囲の色が赤で着色されます
 - `{ 0xff: "blue", 0xfe: "green" } のように Object で値を指定すると、指定された値を指定された色で着色します
     - `{ 0xff: "blue", min: 0, max: 0x16 }` のように混在もできます
-- Function を指定すると markup(num:UINT32):StyleString の形でコールバックします
-    - 空文字列を返すと着色しません
-    - 色文字列を返すとその色で着色します
-
+- Function を指定すると markup(index:UINT32, num:UINT32):CSSStyleTextString の形でコールバックします
+    - 文字列を返すとそれをCSSのスタイル文字列(cssText)として適用します。着色などができます
+    - 空文字列を返すと何もしません
 
 ```js
 var source = new Uint8Array(...);
@@ -207,19 +207,19 @@ function testTypedArray_dumpMarkup(test, pass, miss) {
     var src32 = _makeRndomValue(60).map(function(v) { return v & 0xffffffff });
     var markupObject = { min: 0x00, max: 0x80, 0xea: "blue", 0xe6: "green" };
     var markupArray = [0x45ea, 0x16e6];
-    var markupFunction = function(num, markup) {
+    var markupFunction = function(index, num, markup) {
         var rand = (Math.random() * 10) | 0;
         switch (rand) {
-        case 0: return "black";
-        case 1: return "red";
-        case 2: return "blue";
-        case 3: return "green";
-        case 4: return "navy";
-        case 5: return "lime";
-        case 6: return "pink";
-        case 7: return "tomato";
-        case 8: return "skyblue";
-        case 9: return "gold";
+        case 0: return "color:black";
+        case 1: return "color:red";
+        case 2: return "color:blue";
+        case 3: return "color:green";
+        case 4: return "color:navy";
+        case 5: return "color:lime";
+        case 6: return "color:pink";
+        case 7: return "color:tomato";
+        case 8: return "color:skyblue";
+        case 9: return "color:gold";
         }
         return "white";
     };
@@ -235,4 +235,5 @@ function testTypedArray_dumpMarkup(test, pass, miss) {
 ![](https://gyazo.com/5b9a0d1f05c79a1bbc8866a170159dff.png)
 
 色文字列は、"red" や "blue" とする他にも、"red;text-decoration:underline" とすることで色以外のスタイルも指定が可能です。参考にしてください
+
 
