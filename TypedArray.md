@@ -121,11 +121,20 @@ TypedArray.toArrayBuffer("http://example.com/404.png", function(buffer) {
 
 ## TypedArray.dump
 
-TypedArray.dump(**source**:TypedArray|Array, **begin**:UINT32 = 0, **end**:UINT32 = source.length, **radix**:UINT8 = 16, **markup**:Array|Function|Object = null):void は、 **source** を console.log に HEX DUMP します。
+TypedArray.dump(**source**:TypedArray|Array, **options**:Object = null):void は、 **source** を console.log に HEX DUMP します。
 
 - **source** の型(1byte, 2byte, 4byte)によって、ダンプ幅も変化します
 - **source** がArray の場合は 1byte の数値としてダンプします
 - **source** が 1byte型(Unit8Array)の場合は、右側に ASCII code を表示します
+
+以下のオプションを指定できます
+
+| options                               |                   |
+|---------------------------------------|-------------------|
+| options.begin:UINT32 = 0              | ダンプ範囲の先頭を指定  |
+| options.end:UINT32 = source.length    | ダンプ範囲の末尾を指定  |
+| options.radix:UINT8 = 16              | 指数の指定 2 or 10 or 16 |
+| options.markup:Function = null        | スタイル適用関数を指定  |
 
 
 ```js
@@ -179,35 +188,15 @@ TypedArray.dump(source, 0, 0, 2);
 > 000008 58(01011000) 69(01101001) d4(11010100) 25(00100101) f0(11110000) e9(11101001) 74(01110100) d5(11010101)
 ```
 
-**markup** には Array, Function, Object を指定できます。
-
-- `[1,2,3]` のように Array で値を指定すると、指定された値が赤で着色されます
-- `{ min: 0, max: 0x16 }` のように Object で範囲を指定すると、指定された範囲の色が赤で着色されます
-- `{ 0xff: "blue", 0xfe: "green" } のように Object で値を指定すると、指定された値を指定された色で着色します
-    - `{ 0xff: "blue", min: 0, max: 0x16 }` のように混在もできます
-- Function を指定すると markup(index:UINT32, num:UINT32):CSSStyleTextString の形でコールバックします
-    - 文字列を返すとそれをCSSのスタイル文字列(cssText)として適用します。着色などができます
+**markup** に Function を指定すると markup(index:UINT32, num:UINT32, source:TypedArray|Array):CSSStyleTextString の形でコールバックします
+    - 文字列を返すと、その値がCSSのスタイル文字列(cssText)となります。ビットパターンに着色などができます
     - 空文字列を返すと何もしません
-
-```js
-var source = new Uint8Array(...);
-var markup = { 3: "blue", 234: "red", 18858: "green", 0x00b0: "green" };
-
-TypedArray.dump(source, 0, 0, 16, markup);
-```
-
-![](https://gyazo.com/674e1d47e77fafa35d4fe5e3435078bc.png)
-
-### より複雑な例
 
 ```js
 function testTypedArray_dumpMarkup(test, pass, miss) {
     var src8  = _makeRndomValue(60).map(function(v) { return v & 0xff });
-    var src16 = _makeRndomValue(60).map(function(v) { return v & 0xffff });
-    var src32 = _makeRndomValue(60).map(function(v) { return v & 0xffffffff });
-    var markupObject = { min: 0x00, max: 0x80, 0xea: "blue", 0xe6: "green" };
-    var markupArray = [0x45ea, 0x16e6];
-    var markupFunction = function(index, num, markup) {
+
+    var markupFunction = function(index, num, source) {
         var rand = (Math.random() * 10) | 0;
         switch (rand) {
         case 0: return "color:black";
@@ -221,19 +210,15 @@ function testTypedArray_dumpMarkup(test, pass, miss) {
         case 8: return "color:skyblue";
         case 9: return "color:gold";
         }
-        return "white";
+        return "";
     };
 
-    TypedArray.dump(new Uint8Array(src8),    0, 0, 16, markupObject);
-    TypedArray.dump(new Uint16Array(src16),  0, 0, 16, markupArray);
-    TypedArray.dump(new Uint32Array(src32),  0, 0, 16, markupFunction);
-
-    test.done(pass());
+    TypedArray.dump(new Uint8Array(src8), { markup: markupFunction });
 }
 ```
 
-![](https://gyazo.com/5b9a0d1f05c79a1bbc8866a170159dff.png)
+![](https://gyazo.com/e8a7054a864819fb7024b5e480579769.png)
 
-色文字列は、"red" や "blue" とする他にも、"red;text-decoration:underline" とすることで色以外のスタイルも指定が可能です。参考にしてください
+
 
 
