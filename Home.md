@@ -77,4 +77,4 @@ TypedArray.dump( TypedArray.fromString("あいうえお", Uint8Array));
 ```
 
 [任意の連続した値にスタイルを適用](TypedArray#typedarraydump)し、より見やすくできます。
-![](https://gyazo.com/bfb80997a82f49039b8323cc5d1ed416.png)
+![](https://gyazo.com/bb97426e67b0ec3a73fd1781220070cc.png)
