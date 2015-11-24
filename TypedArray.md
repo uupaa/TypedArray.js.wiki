@@ -188,7 +188,8 @@ TypedArray.dump(source, 0, 0, 2);
 > 000008 58(01011000) 69(01101001) d4(11010100) 25(00100101) f0(11110000) e9(11101001) 74(01110100) d5(11010101)
 ```
 
-**options.style** に Object を指定すると、**values** と一致する連続した数値にスタイルを適用したり、**begin** 〜 **end** で指定した区間にスタイルを適用できます。
+**options.style** に Object を指定すると、**values** と一致する連続した数値や **begin** 〜 **end** で指定した区間にスタイルを適用できます。  
+**values** と **begin**, **end** は混在指定が可能です。
 
 ```js
 TypedArray.dump(new Uint8Array(src8), {
