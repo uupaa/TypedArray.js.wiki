@@ -193,10 +193,12 @@ TypedArray.dump(source, 0, 0, 2);
 ```js
 TypedArray.dump(new Uint8Array(src8), {
     style: {
-        foo: { css: "color:red",  values: [0xEA, 0xE6, 0xAA, 0xB0] },
-        bar: { css: "color:blue", values: [0x5E, 0x46, 0x43, 0x2C] },
+        style1: { css: "color:red",   values: [0xEA, 0xE6, 0xAA, 0xB0] },
+        style2: { css: "color:blue",  values: [0x5E, 0x46, 0x43, 0x2C] },
+        range1: { css: "color:green", begin: 8, end: 10 },
+        range2: { css: "color:pink",  begin: 20 },
     }
 });
 ```
 
-![](https://gyazo.com/30e7abdd0818eff2ff3b4146042b85e3.png)
+![](https://gyazo.com/bfb80997a82f49039b8323cc5d1ed416.png)
