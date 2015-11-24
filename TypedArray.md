@@ -134,7 +134,7 @@ TypedArray.dump(**source**:TypedArray|Array, **options**:Object = null):void は
 | options.begin:UINT32 = 0              | ダンプ範囲の先頭を指定  |
 | options.end:UINT32 = source.length    | ダンプ範囲の末尾を指定  |
 | options.radix:UINT8 = 16              | 指数の指定 2 or 10 or 16 |
-| options.markup:Function = null        | スタイル適用関数を指定  |
+| options.style:Object = null           | スタイル適用対象の指定   |
 
 
 ```js
@@ -188,37 +188,15 @@ TypedArray.dump(source, 0, 0, 2);
 > 000008 58(01011000) 69(01101001) d4(11010100) 25(00100101) f0(11110000) e9(11101001) 74(01110100) d5(11010101)
 ```
 
-**markup** に Function を指定すると markup(index:UINT32, num:UINT32, source:TypedArray|Array):CSSStyleTextString の形でコールバックします
-    - 文字列を返すと、その値がCSSのスタイル文字列(cssText)となります。ビットパターンに着色などができます
-    - 空文字列を返すと何もしません
+**style** に Object を指定すると、一致する連続した数値にスタイルを適用します
 
 ```js
-function testTypedArray_dumpMarkup(test, pass, miss) {
-    var src8  = _makeRndomValue(60).map(function(v) { return v & 0xff });
-
-    var markupFunction = function(index, num, source) {
-        var rand = (Math.random() * 10) | 0;
-        switch (rand) {
-        case 0: return "color:black";
-        case 1: return "color:red";
-        case 2: return "color:blue";
-        case 3: return "color:green";
-        case 4: return "color:navy";
-        case 5: return "color:lime";
-        case 6: return "color:pink";
-        case 7: return "color:tomato";
-        case 8: return "color:skyblue";
-        case 9: return "color:gold";
-        }
-        return "";
-    };
-
-    TypedArray.dump(new Uint8Array(src8), { markup: markupFunction });
-}
+TypedArray.dump(new Uint8Array(src8), {
+    style: {
+        foo: { css: "color:red",  values: [0xEA, 0xE6, 0xAA, 0xB0] },
+        bar: { css: "color:blue", values: [0x5E, 0x46, 0x43, 0x2C] },
+    }
+});
 ```
 
-![](https://gyazo.com/e8a7054a864819fb7024b5e480579769.png)
-
-
-
-
+![](https://gyazo.com/30e7abdd0818eff2ff3b4146042b85e3.png)
