@@ -131,10 +131,10 @@ TypedArray.dump(**source**:TypedArray|Array, **options**:Object = null):void は
 
 | options                               |                   |
 |---------------------------------------|-------------------|
-| options.begin:UINT32 = 0              | ダンプ範囲の先頭を指定  |
-| options.end:UINT32 = source.length    | ダンプ範囲の末尾を指定  |
-| options.radix:UINT8 = 16              | 指数の指定 2 or 10 or 16 |
-| options.style:Object = null           | スタイル適用対象の指定   |
+| **options.begin**:UINT32 = 0              | ダンプ範囲の先頭を指定  |
+| **options.end**:UINT32 = source.length    | ダンプ範囲の末尾を指定  |
+| **options.radix**:UINT8 = 16              | 指数の指定 2 or 10 or 16 |
+| **options.style**:Object = null           | スタイル適用対象の指定   |
 
 
 ```js
