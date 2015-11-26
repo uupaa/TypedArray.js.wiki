@@ -43,38 +43,3 @@ TypedArray.toArrayBuffer("http://example.com/404.png", function(arrayBuffer) {
 });
 ```
 
-## HexDump
-
-16進ダンプです。デバッグのお供にどうぞ。
-
-
-```js
-TypedArray.dump( TypedArray.fromString("あいうえお", Uint32Array) );
-
-
-> ADDR          0        1        2        3
-> ------ -------- -------- -------- --------
-> 000000 00003042 00003044 00003046 00003048
-> 000004 0000304a
-```
-
-```js
-TypedArray.dump( TypedArray.fromString("あいうえお", Uint16Array) );
-
-
-> ADDR      0    1    2    3    4    5    6    7
-> ------ ---- ---- ---- ---- ---- ---- ---- ----
-> 000000 3042 3044 3046 3048 304a
-```
-
-```js
-TypedArray.dump( TypedArray.fromString("あいうえお", Uint8Array));
-
-
-> ADDR    0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
-> ------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-> 000000 42 44 46 48 4a
-```
-
-[任意の連続した値にスタイルを適用](TypedArray#typedarraydump)し、より見やすくできます。
-![](https://gyazo.com/bb97426e67b0ec3a73fd1781220070cc.png)
