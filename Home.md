@@ -1,5 +1,7 @@
 TypedArray.js は、TypedArray に不足している機能を補うライブラリです。
 
+Version 0.3.3 まで存在した TypedArray.dump は [HexDump.js](https://github.com/uupaa/HexDump.js) として別のライブラリに分離しました。
+
 ## Endian
 
 エンディアン情報の取得と、エンディアンの変換を行うための関数があります。
