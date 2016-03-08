@@ -65,7 +65,7 @@ TypedArray.ntoh8([H, G, F, E, D, C, A, B]) // -> [A, B, C, D, E, F, G, H]
 
 ## TypedArray.expand
 
-TypedArray.expand(**source**:TypedArray):TypedArray は、**source** の2倍の長さを持つ新しい TypedArray を作成し、そこに source の内容をコピーして返します。
+TypedArray.expand(**source**:TypedArray):TypedArray は、**source** の2倍の長さを持つ新しい TypedArray を作成し、source の内容をコピーして返します。
 
 ```js
 var a = new Uint8Array([1,2,3]);
@@ -79,7 +79,6 @@ b.length  // -> 6
 ## TypedArray.concat
 
 TypedArray.concat(...:TypedArray):TypedArray は、 引数に与えられた TypedArray を連結した新しい TypedArray を返します。  
-戻り値の型は、第一引数で指定した型になります。
 
 
 ```js
@@ -89,13 +88,15 @@ var c = new Uint16Array([0,0]);
 var d = TypedArray.concat(a, b, c); // -> [1,2,3,4,5,6,7,8,9,10,0,0]
 ```
 
-異なる TypedArray を混在可能です。
+複数の型を混在する事はできません。つまり Uint8Array と Uint16Array はそのままでは結合できません。
 
 ```js
-// 
-var a = TypedArray.concat(new Uint8Array(10), new Uint16Array(10));
-a.constructor.name; // -> new Uint8Array
-a.length;           // -> 30
+// 異なる型( Uint8Array と Uint16Array )を混在させると例外が発生します
+
+var a = new Uint8Array([1,2]);
+var b = new Uint16Array([3,4]);
+
+TypedArray.concat(a, b); // -> throw TypeError
 ```
 
 
