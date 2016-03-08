@@ -88,7 +88,7 @@ var c = new Uint16Array([0,0]);
 var d = TypedArray.concat(a, b, c); // -> [1,2,3,4,5,6,7,8,9,10,0,0]
 ```
 
-複数の型を混在する事はできません。つまり Uint8Array と Uint16Array はそのままでは結合できません。
+全て同じ型を指定する必要があります。型を混ぜると例外が発生します。
 
 ```js
 // 異なる型( Uint8Array と Uint16Array )を混在させると例外が発生します
