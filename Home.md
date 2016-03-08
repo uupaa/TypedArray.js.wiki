@@ -1,6 +1,7 @@
 TypedArray.js は、TypedArray に不足している機能を補うライブラリです。
 
-Version 0.3.3 まで存在した TypedArray.dump は [HexDump.js](https://github.com/uupaa/HexDump.js) として別のライブラリに分離しました。
+- 以前存在した TypedArray.dump は [HexDump](https://github.com/uupaa/HexDump.js) に分離しました
+- 以前存在した TypedArray.toArrayBuffer は [FileLoader.toArrayBuffer](https://github.com/uupaa/FileLoader.js) に移動しました
 
 ## Endian
 
@@ -21,6 +22,17 @@ TypedArray.hton16( TypedArray.ntoh16( new Uint8Array([1,2]) ) ) // -> [1, 2]
 TypedArray.expand( new Uint32Array([1,2,3]) )   // -> Uint32Array([1,2,3,0,0,0])
 ```
 
+## Concat
+
+同じ型を持つTypedArray を連結した新しい配列を生成します。
+
+```js
+var a = new Uint16Array([1,2,3,4,5]);
+var b = new Uint16Array([6,7,8,9,10]);
+var c = new Uint16Array([0,0]);
+var d = TypedArray.concat(a, b, c); // [1,2,3,4,5,6,7,8,9,10,0,0]
+```
+
 ## 文字列に変換
 
 TypedArray を文字列に変換したり、文字列から TypedArray に変換できます。
@@ -30,18 +42,5 @@ TypedArray.toString( new Uint8Array([0x33, 0x34, 0x35, 0x36]) ) // -> "3456"
 TypedArray.fromString("Hello")                  // -> [72, 101, 108, 108, 111]
 TypedArray.fromString("あいう")                 // -> [66, 68, 70]
 TypedArray.fromString("あいう", Uint16Array)    // -> [12354, 12356, 12358]
-```
-
-## ArrayBuffer に変換
-
-URL/FILE/BLOB/BLOBURL/TypedArray/ArrayBuffer を ArrayBuffer に変換します。
-
-```js
-TypedArray.toArrayBuffer("http://example.com/404.png", function(arrayBuffer) {
-    var buffer = new Uint8Array(arrayBuffer);
-    ...
-}, function(error) {
-    ...
-});
 ```
 
