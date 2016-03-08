@@ -30,7 +30,7 @@ TypedArray.expand( new Uint32Array([1,2,3]) )   // -> Uint32Array([1,2,3,0,0,0])
 var a = new Uint16Array([1,2,3,4,5]);
 var b = new Uint16Array([6,7,8,9,10]);
 var c = new Uint16Array([0,0]);
-var d = TypedArray.concat(a, b, c); // [1,2,3,4,5,6,7,8,9,10,0,0]
+var d = TypedArray.concat(a, b, c); // -> [1,2,3,4,5,6,7,8,9,10,0,0]
 ```
 
 ## 文字列に変換
