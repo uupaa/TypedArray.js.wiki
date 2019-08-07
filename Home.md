@@ -8,7 +8,7 @@ TypedArray.js は、TypedArray に不足している機能を補うライブラ�
 エンディアン情報の取得と、エンディアンの変換を行うための関数があります。
 
 ```js
-TypedArray.BIG_ENDIAN                           // -> false (ARM, Intel CPU)
+TypedArray.BIG_ENDIAN                           // -> false (ARM や Intel CPU では false になります)
 TypedArray.hton16( new Uint8Array([1,2]) )      // -> [2, 1]
 TypedArray.ntoh16( new Uint8Array([1,2]) )      // -> [2, 1]
 TypedArray.hton16( TypedArray.ntoh16( new Uint8Array([1,2]) ) ) // -> [1, 2]
